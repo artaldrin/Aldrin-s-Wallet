@@ -1,0 +1,229 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --page-bg:
+    radial-gradient(circle at top left, rgba(20, 184, 166, 0.18), transparent 28rem),
+    radial-gradient(circle at 84% 8%, rgba(168, 85, 247, 0.22), transparent 24rem),
+    linear-gradient(135deg, #07111f 0%, #0d1324 48%, #111827 100%);
+  --solid-bg: #07111f;
+  --text-main: #eef6ff;
+  --text-soft: #cbd5e1;
+  --text-muted: #94a3b8;
+  --card-start: rgba(255, 255, 255, 0.11);
+  --card-end: rgba(255, 255, 255, 0.055);
+  --card-border: rgba(255, 255, 255, 0.14);
+  --card-tint: rgba(255, 255, 255, 0.06);
+  --field-bg: rgba(2, 6, 23, 0.42);
+  --shadow-color: rgba(0, 0, 0, 0.32);
+  background: var(--solid-bg);
+  color: var(--text-main);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  --page-bg:
+    radial-gradient(circle at top left, rgba(20, 184, 166, 0.18), transparent 28rem),
+    radial-gradient(circle at 88% 6%, rgba(168, 85, 247, 0.16), transparent 24rem),
+    linear-gradient(135deg, #f8fafc 0%, #eef7f8 50%, #f7f1ff 100%);
+  --solid-bg: #f8fafc;
+  --text-main: #101827;
+  --text-soft: #475569;
+  --text-muted: #64748b;
+  --card-start: rgba(255, 255, 255, 0.82);
+  --card-end: rgba(255, 255, 255, 0.58);
+  --card-border: rgba(15, 23, 42, 0.1);
+  --card-tint: rgba(255, 255, 255, 0.62);
+  --field-bg: rgba(255, 255, 255, 0.74);
+  --shadow-color: rgba(15, 23, 42, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+  background: var(--solid-bg);
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
+  background: var(--page-bg);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes confetti-fall {
+  0% {
+    opacity: 0;
+    transform: translateY(-12vh) rotate(0deg);
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(108vh) rotate(720deg);
+  }
+}
+
+.animate-card-in {
+  animation: card-in 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-in {
+  animation: fade-in 220ms ease-out both;
+}
+
+.animate-slide-up {
+  animation: slide-up 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.glass-card {
+  background: linear-gradient(145deg, var(--card-start), var(--card-end));
+  border: 1px solid var(--card-border);
+  box-shadow: 0 24px 70px var(--shadow-color);
+  backdrop-filter: blur(22px);
+}
+
+.soft-scrollbar {
+  scrollbar-color: rgba(45, 212, 191, 0.45) rgba(255, 255, 255, 0.06);
+}
+
+.field {
+  border-radius: 1rem;
+  border: 1px solid var(--card-border);
+  background: var(--field-bg);
+  padding: 0.75rem 1rem;
+  color: var(--text-main);
+  outline: none;
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.field:focus {
+  border-color: rgba(45, 212, 191, 0.65);
+  box-shadow: 0 0 0 4px rgba(45, 212, 191, 0.12);
+}
+
+.field::placeholder {
+  color: var(--text-muted);
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--text-soft);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.icon-button,
+.icon-button-sm,
+.pill-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--card-border);
+  background: var(--card-tint);
+  color: var(--text-main);
+  transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+}
+
+.icon-button {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+}
+
+.icon-button-sm {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+}
+
+.pill-button {
+  gap: 0.5rem;
+  border-radius: 999px;
+  padding: 0.65rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 800;
+}
+
+.icon-button:hover,
+.icon-button-sm:hover,
+.pill-button:hover {
+  transform: translateY(-1px);
+  border-color: rgba(45, 212, 191, 0.42);
+  background: rgba(45, 212, 191, 0.12);
+}
+
+.icon-button:focus,
+.icon-button-sm:focus,
+.pill-button:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(45, 212, 191, 0.14);
+}
+
+.confetti-piece {
+  position: absolute;
+  top: 0;
+  width: 0.65rem;
+  height: 1rem;
+  border-radius: 0.25rem;
+  animation: confetti-fall 1.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
